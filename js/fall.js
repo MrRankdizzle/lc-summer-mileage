@@ -161,7 +161,11 @@
   // ----- contacts + links -----
   var people = S.contacts || [];
   $("people").innerHTML = people.length ? '<div class="people">' + people.map(function(p){
-    return '<div class="person">' + (p.role ? '<p class="role">' + esc(p.role) + "</p>" : "") + "<h3>" + esc(p.name) + "</h3>" +
+    var ph = LC.safeUrl(p.photo);
+    return '<div class="person"><div class="who">' +
+      (ph ? '<img class="face" src="' + esc(ph) + '" alt="" width="76" height="76" loading="lazy">' : "") +
+      "<div>" + (p.role ? '<p class="role">' + esc(p.role) + "</p>" : "") + "<h3>" + esc(p.name) + "</h3></div></div>" +
+      (p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "") +
       (p.email ? link("mailto:" + p.email, p.email) : "") + (p.phone ? link("tel:" + String(p.phone).replace(/[^\d+]/g, ""), p.phone) : "") + "</div>";
   }).join("") + "</div>" : empty("Contacts coming soon", "Coach names and the best way to reach them will be listed here.");
   var links = (S.links || []).filter(function(l){ return LC.safeUrl(l.url); });
@@ -171,6 +175,36 @@
       var u = LC.safeUrl(l.url);
       return '<a href="' + esc(u) + '"' + (/^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : "") + "><span>" + esc(l.label) + (l.note ? "<small>" + esc(l.note) + "</small>" : "") + "</span></a>";
     }).join("");
+  }
+
+  // ----- sportsYou: how to join the team -----
+  var sy = S.sportsyou || {};
+  if (sy.code){
+    var syUrl = LC.safeUrl(sy.url) || "https://sportsyou.com", syTeam = sy.team || "our team";
+    $("connectHead").removeAttribute("hidden");
+    $("connect").innerHTML = '<div class="join"><div>' +
+      "<h3>Join us on sportsYou</h3>" +
+      "<p>sportsYou is how the team stays in touch. Athletes and families should both join <b>" + esc(syTeam) + "</b> to connect with the coaches.</p>" +
+      '<a class="pill pill--navy" href="' + esc(syUrl) + '" target="_blank" rel="noopener">Open sportsYou</a></div>' +
+      '<div class="join-code"><span class="lab">Access code</span><b id="syCode">' + esc(sy.code) + "</b>" +
+      '<button type="button" class="pill pill--soft" id="copyCode">Copy code</button></div>' +
+      '<ol class="join-steps">' +
+      "<li>Go to sportsyou.com, or get the free sportsYou app from the App Store or Google Play.</li>" +
+      "<li>New to sportsYou? Create an account. Already have one? Log in and choose Join Team/Group.</li>" +
+      "<li>Choose Enter Access Code and type in <b>" + esc(sy.code) + "</b>.</li></ol></div>";
+    var cb = $("copyCode");
+    cb.addEventListener("click", function(){
+      function done(){ cb.textContent = "Copied"; setTimeout(function(){ cb.textContent = "Copy code"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(sy.code).then(done, function(){});
+      } else {
+        try {
+          var r = document.createRange(); r.selectNodeContents($("syCode"));
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          if (document.execCommand("copy")) done();
+        } catch(e){}
+      }
+    });
   }
 
   // ----- packing checklist (remembered on this device) -----

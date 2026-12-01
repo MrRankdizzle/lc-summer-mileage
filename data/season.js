@@ -48,10 +48,32 @@ window.SEASON = {
   fundraising: [
   ],
 
-  /* Coaches and contacts.
-     { name:"Coach Name", role:"Head coach", email:"name@school.org", phone:"920-555-0100" } */
+  /* Coaches. Everything but name is optional. bio is plain text, a few sentences.
+     photo is a square picture in img/coaches/.
+     { name:"Coach Name", role:"Coach", photo:"img/coaches/name.jpg", email:"name@school.org",
+       phone:"920-555-0100", bio:"A sentence or two about them." } */
   contacts: [
+    {
+      name: "Nicholas Rankin",
+      role: "Coach",
+      photo: "img/coaches/coach-rankin.jpg",
+      bio: "Teaches biology, human anatomy and physiology, ecology, and food and exercise science at Little Chute High School, and has coached youth soccer since 2021. He sees running as a lifelong adventure, one of the few sports people keep competing in long after high school, and he hasn't missed a day of running since 2018. For him it is a mental and emotional journey as much as a physical one: time to think, reflect, and plan. He wants every athlete to become a better runner on their own terms by setting challenging but achievable goals, and then to bring that talent back to the team so it makes everyone better."
+    },
+    {
+      name: "Jake Krause",
+      role: "Coach",
+      photo: "img/coaches/coach-krause.jpg",
+      bio: "Won the 2019 WIAA Division 1 state cross country title for Hortonville High School and was named Wisconsin's Gatorade Boys Cross Country Player of the Year for 2019–20. He went on to run for the Wisconsin Badgers and the UW–Oshkosh Titans, where he ran 25:06 for 8K at the 2023 NCAA Division III North Regional. Away from the team, he works as an artificial intelligence solutions analyst at Bassett Mechanical."
+    }
   ],
+
+  /* sportsYou, the app the team uses to stay in touch. Shown as a "join us" card
+     under the coaches. Clear the code ("") to hide the card. */
+  sportsyou: {
+    team: "LC Cross Country",
+    code: "W2DJ-J3X2",
+    url: "https://sportsyou.com"
+  },
 
   /* Forms and handy links.
      { label:"WIAA physical card", note:"Due before the first practice", url:"https://..." } */
