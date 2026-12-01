@@ -145,6 +145,12 @@
   }).join("") + "</div>" : empty("Meet schedule coming soon", "Each meet will get a card here with race times, bus times, the address, and a link to results.");
 
   // ----- fundraising -----
+  var fp = S.fundraisingPhoto || {}, fpSrc = LC.safeUrl(fp.src);
+  if (fpSrc){
+    $("fundPhoto").innerHTML = '<img src="' + esc(fpSrc) + '" alt="' + esc(fp.alt || "") + '" loading="lazy">' +
+      (fp.caption ? "<figcaption>" + esc(fp.caption) + "</figcaption>" : "");
+    $("fundPhoto").removeAttribute("hidden");
+  }
   var funds = S.fundraising || [];
   $("fundList").innerHTML = funds.length ? funds.map(function(f){
     var meter = "";

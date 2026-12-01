@@ -48,6 +48,13 @@ window.SEASON = {
   fundraising: [
   ],
 
+  /* Optional photo at the top of the fundraising section. Clear src ("") to hide it. */
+  fundraisingPhoto: {
+    src: "img/photos/volunteering-team.jpg",
+    alt: "Athletes, coaches and families in yellow volunteer shirts lined up along the curb at the Fox Cities Marathon",
+    caption: "Athletes, coaches and families volunteering at the Fox Cities Marathon, September 2026"
+  },
+
   /* Coaches. Everything but name is optional. bio is plain text, a few sentences.
      photo is a square picture in img/coaches/.
      { name:"Coach Name", role:"Coach", photo:"img/coaches/name.jpg", email:"name@school.org",

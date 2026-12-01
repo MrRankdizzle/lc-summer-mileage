@@ -60,7 +60,9 @@
   // optional hero photo, set in data/photos.js as window.HERO = { home:"img/photos/x.jpg", ... }
   var hp = document.getElementById("heroPhoto"), page = document.body.getAttribute("data-page");
   if (hp && window.HERO && window.HERO[page]){
-    hp.style.backgroundImage = 'url("' + window.HERO[page] + '")';
+    var hero = window.HERO[page];
+    hp.style.backgroundImage = 'url("' + (hero.src || hero) + '")';
+    if (hero.focus) hp.style.backgroundPosition = hero.focus;
     hp.removeAttribute("hidden");
     document.getElementById("hero").classList.add("has-photo");
   }

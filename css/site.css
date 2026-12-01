@@ -960,6 +960,10 @@ h2{color:var(--mustang);text-wrap:balance}
 
 .fund{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px}
 .fund h3{font-size:1.1875rem}
+.fund-photo{position:relative;margin:0 0 12px;border-radius:var(--radius);overflow:hidden;background:var(--navy-2);box-shadow:var(--shadow)}
+.fund-photo[hidden]{display:none}
+.fund-photo img{display:block;width:100%;height:auto}
+.fund-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font-size:1.0312rem;font-weight:600;background:linear-gradient(transparent,rgba(15,26,56,.85))}
 .fund .when{font-size:0.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
 .fund p{font-family:var(--text);font-size:1.125rem;line-height:1.55;color:var(--ink-2);margin:6px 0 0}
 .meter{height:12px;background:var(--sky-soft);border-radius:100px;overflow:hidden;margin:14px 0 6px}
